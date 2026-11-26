@@ -84,5 +84,20 @@ const toggleQuest = (items, id) =>	{
     return newList
  }
 
-console.log(toggleQuest(items,"a3"));
-// console.log("items-->",items)
+// console.log(toggleQuest(items,"a3"));
+
+
+// removeQuest(items, id)	remove one item
+
+const removeQuest = (items, id) => {
+     // removing spaces
+     id = id.trim();
+     if(id === "") return items
+
+     const updated = items.filter(elem => elem.id !== id)
+     return updated;
+}
+
+console.log(removeQuest(items,"a2"));
+
+console.log("items -->",items);
