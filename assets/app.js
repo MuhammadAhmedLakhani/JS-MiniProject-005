@@ -68,13 +68,12 @@ const items = [
   { id: "a3", text: "Finish Quest Log", done: false },
 ];
 
-console.log(addQuest(items,"Build 4","b4"));
+// console.log(addQuest(items,"Build 4","b4"));
 
 
 const toggleQuest = (items, id) =>	{
     
     const newList = [...items] 
-    console.log(newList)
 
     //check inside list first
 
@@ -82,9 +81,8 @@ const toggleQuest = (items, id) =>	{
     if(check) {
         check.done = !check.done
     }
-    console.log(newList)
     return newList
  }
 
-console.log(toggleQuest(items));
+console.log(toggleQuest(items,"a3"));
 // console.log("items-->",items)
