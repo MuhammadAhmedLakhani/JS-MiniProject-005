@@ -1,0 +1,90 @@
+//Build 4 is the Quest Log, a to-do list that behaves like a real app.
+
+// Data model
+// { id: "a1", text: "Buy milk", done: false }
+
+
+// Think first (fill in the right column)
+// Situation	                                                      What should happen?
+// Add " "	                                                          should be rejected
+// Add "buy milk" when "Buy milk" already exists	                  should be flagged   
+// Add a text with extra inner spaces: "a b"	                      should  be flagged
+// Toggle or delete an id that doesn't exist	                          
+// Edit a quest to blank text	
+// Edit a quest to the same text it already has	
+// Last done quest is deleted while the filter is done	
+// Saved data holds one valid item and one broken one	
+// Does the active filter survive a reload?	
+
+
+// ===============================================================================================================================
+
+// Stage 1: The logic, with no page (finish and test before any HTML)
+
+// Write these pure functions. Each takes the current list and returns a new list.
+//  They never change their input, and they never touch the page or storage:
+
+// Function	Job
+// addQuest(items, text, id)	normalize the text, refuse blanks and your duplicate rule, append
+// toggleQuest(items, id)	flip done for one item
+// removeQuest(items, id)	remove one item
+// editQuest(items, id, text)	same rules as add, for an existing item
+// clearDone(items)	drop all done items
+// visible(items, filter)	filter by all, active, or done; an unknown filter acts like all
+// remaining(items)	how many are not done
+
+// A design point to notice: the id is passed in, it isn't created inside addQuest.
+//  A function that invents its own random ids can't be tested with exact expectations.
+//  This idea is called passing a dependency in, and it keeps the logic predictable.
+
+// When nothing changes (a blank text, an unknown id), return the very same list,
+//  so result === items tells the caller nothing happened. You used this in the Contact Book.
+
+//===============================================================================================
+
+// addQuest(items, text, id)	normalize the text, refuse blanks and your duplicate rule, append
+
+const addQuest = (items, text, id) => {
+    
+     //normalizing text
+     text = text.toLowerCase()
+
+     // removing spaces
+     text = text.trim();
+     id = id.trim();
+     if(text === "" || id === "") return items
+     
+     //duplicate rule
+     if(items.some(elem => elem.id === id)) return items
+
+     //copy original list 
+     const copy = [...items,{id:id, text:text, done:false}]
+
+     return copy
+}
+const items = [
+  { id: "a1", text: "Buy milk", done: false },
+  { id: "a2", text: "Walk the dog", done: true },
+  { id: "a3", text: "Finish Quest Log", done: false },
+];
+
+console.log(addQuest(items,"Build 4","b4"));
+
+
+const toggleQuest = (items, id) =>	{
+    
+    const newList = [...items] 
+    console.log(newList)
+
+    //check inside list first
+
+    const check = newList.find(elem => elem.id === id);
+    if(check) {
+        check.done = !check.done
+    }
+    console.log(newList)
+    return newList
+ }
+
+console.log(toggleQuest(items));
+// console.log("items-->",items)

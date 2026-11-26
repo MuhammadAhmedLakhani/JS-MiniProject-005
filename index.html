@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h1>Quest Log</h1>
+
+  <form id="quest-form">
+    <input id="quest-input" placeholder="New quest" maxlength="200" autocomplete="off">
+    <button>Add</button>
+  </form>
+
+  <div id="filters">
+    <button data-filter="all">All</button>
+    <button data-filter="active">Active</button>
+    <button data-filter="done">Done</button>
+  </div>
+
+  <ul id="quests"></ul>
+
+  <p id="left" aria-live="polite"></p>
+  <button id="clear-done">Clear completed</button>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
