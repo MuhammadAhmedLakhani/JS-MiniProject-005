@@ -134,4 +134,15 @@ const editQuest = (items, id, text) => {
      })
      return list
 }
-console.log(editQuest(items,"a10","test text"));
+// console.log(editQuest(items,"a10","test text"));
+
+//----clearDone(items)	drop all done items
+
+const clearDone = (items) => {
+     const list = items.filter(elem => {
+          return  elem.done !== true
+     })
+     return list
+}
+
+console.log(clearDone(items));
