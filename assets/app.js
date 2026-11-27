@@ -170,4 +170,19 @@ const visible = (items, filter) => {
           return items.filter(elem => elem.done === true)
 }
 
-console.log(visible(items,"active"));
+// console.log(visible(items,"active"));
+
+
+// ----
+//remaining(items)	how many are not done
+
+const remaining = (items) => {
+     //calling clearDone(items)
+
+      let statusArray = clearDone(items)
+
+      //return remaining
+
+     return statusArray.length
+}
+console.log(remaining(items));
