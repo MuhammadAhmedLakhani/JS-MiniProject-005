@@ -45,56 +45,56 @@
 // addQuest(items, text, id)	normalize the text, refuse blanks and your duplicate rule, append
 
 const addQuest = (items, text, id) => {
-    
+
      //normalizing text
      text = text.toLowerCase()
 
      // removing spaces
      text = text.trim();
      id = id.trim();
-     if(text === "" || id === "") return items
-     
+     if (text === "" || id === "") return items
+
      //duplicate rule
-     if(items.some(elem => elem.id === id)) return items
+     if (items.some(elem => elem.id === id)) return items
 
      //copy original list 
-     const copy = [...items,{id:id, text:text, done:false}]
+     const copy = [...items, { id: id, text: text, done: false }]
 
      return copy
 }
 const items = [
-  { id: "a1", text: "Buy milk", done: false },
-  { id: "a2", text: "Walk the dog", done: true },
-  { id: "a3", text: "Finish Quest Log", done: false },
+     { id: "a1", text: "Buy milk", done: false },
+     { id: "a2", text: "Walk the dog", done: true },
+     { id: "a3", text: "Finish Quest Log", done: false },
 ];
 
 // console.log(addQuest(items,"Build 4","b4"));
 
 
-const toggleQuest = (items, id) =>	{
-    
+const toggleQuest = (items, id) => {
+
      //---- long approach but acceptable    
 
      // // deep copy
      // const list =  items.map(elem => ({...elem}));
-     
+
      // const target = list.find(elem => elem.id === id)
      // target.done = !target.done
-     
+
      // return list
 
      // --- recomended approach
 
-       const list =  items.map(elem => {
-        return  elem.id === id
-          ?
-          {...elem,done:!elem.done}:
-          elem
+     const list = items.map(elem => {
+          return elem.id === id
+               ?
+               { ...elem, done: !elem.done } :
+               elem
      })
 
      return list
- }
- 
+}
+
 // console.log(toggleQuest(items, "a3" ));
 // console.log("items -->",items);
 
@@ -104,7 +104,7 @@ const toggleQuest = (items, id) =>	{
 const removeQuest = (items, id) => {
      // removing spaces
      id = id.trim();
-     if(id === "") return items
+     if (id === "") return items
 
      const updated = items.filter(elem => elem.id !== id)
      return updated;
@@ -125,12 +125,12 @@ const editQuest = (items, id, text) => {
      // is check logic
 
      const idList = items.map(elem => elem.id);
-     if(idList.includes(id) === false) return items
+     if (idList.includes(id) === false) return items
 
-     const list = items.map(elem =>{
-         return  elem.id === id ?
-          {...elem,text:text}:
-          {...elem}
+     const list = items.map(elem => {
+          return elem.id === id ?
+               { ...elem, text: text } :
+               { ...elem }
      })
      return list
 }
@@ -140,9 +140,34 @@ const editQuest = (items, id, text) => {
 
 const clearDone = (items) => {
      const list = items.filter(elem => {
-          return  elem.done !== true
+          return elem.done !== true
      })
      return list
 }
 
-console.log(clearDone(items));
+// console.log(clearDone(items));
+
+
+
+//------------
+
+// visible(items, filter)	filter by all, active, or done; an unknown filter acts like all
+
+const visible = (items, filter) => {
+     const filters = ["active", "all", "done"];
+     let task = filters.find(elem =>elem === filter.toLowerCase());
+     //not present in options
+     if (!task) task = "all"
+     
+     if (task === "all") {
+          return items.map(elem => elem)
+     }
+
+     if (task === "active") {
+          return clearDone(items)
+     }
+     if (task === "done")
+          return items.filter(elem => elem.done === true)
+}
+
+console.log(visible(items,"active"));
