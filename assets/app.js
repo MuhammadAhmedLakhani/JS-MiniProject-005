@@ -95,7 +95,7 @@ const toggleQuest = (items, id) =>	{
      return list
  }
  
-console.log(toggleQuest(items, "a3" ));
+// console.log(toggleQuest(items, "a3" ));
 // console.log("items -->",items);
 
 
@@ -113,3 +113,25 @@ const removeQuest = (items, id) => {
 // console.log(removeQuest(items,"a2"));
 
 // console.log("items -->",items);
+
+
+
+
+
+//-------------
+// editQuest(items, id, text)	same rules as add, for an existing item
+
+const editQuest = (items, id, text) => {
+     // is check logic
+
+     const idList = items.map(elem => elem.id);
+     if(idList.includes(id) === false) return items
+
+     const list = items.map(elem =>{
+         return  elem.id === id ?
+          {...elem,text:text}:
+          {...elem}
+     })
+     return list
+}
+console.log(editQuest(items,"a10","test text"));
