@@ -73,18 +73,30 @@ const items = [
 
 const toggleQuest = (items, id) =>	{
     
-    const newList = [...items] 
+     //---- long approach but acceptable    
 
-    //check inside list first
+     // // deep copy
+     // const list =  items.map(elem => ({...elem}));
+     
+     // const target = list.find(elem => elem.id === id)
+     // target.done = !target.done
+     
+     // return list
 
-    const check = newList.find(elem => elem.id === id);
-    if(check) {
-        check.done = !check.done
-    }
-    return newList
+     // --- recomended approach
+
+       const list =  items.map(elem => {
+        return  elem.id === id
+          ?
+          {...elem,done:!elem.done}:
+          elem
+     })
+
+     return list
  }
-
-// console.log(toggleQuest(items,"a3"));
+ 
+console.log(toggleQuest(items, "a3" ));
+// console.log("items -->",items);
 
 
 // removeQuest(items, id)	remove one item
@@ -98,6 +110,6 @@ const removeQuest = (items, id) => {
      return updated;
 }
 
-console.log(removeQuest(items,"a2"));
+// console.log(removeQuest(items,"a2"));
 
-console.log("items -->",items);
+// console.log("items -->",items);
