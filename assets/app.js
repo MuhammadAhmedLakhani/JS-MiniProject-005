@@ -62,11 +62,11 @@ const addQuest = (items, text, id) => {
 
      return copy
 }
-const items = [
-     { id: "a1", text: "Buy milk", done: false },
-     { id: "a2", text: "Walk the dog", done: true },
-     { id: "a3", text: "Finish Quest Log", done: false },
-];
+// const items = [
+//      { id: "a1", text: "Buy milk", done: false },
+//      { id: "a2", text: "Walk the dog", done: true },
+//      { id: "a3", text: "Finish Quest Log", done: false },
+// ];
 
 // console.log(addQuest(items,"Build 4","b4"));
 
@@ -155,6 +155,12 @@ const clearDone = (items) => {
 
 const visible = (items, filter) => {
      const filters = ["active", "all", "done"];
+
+     // check filter
+
+     filter = filter??"none";
+     console.log(filter)
+
      let task = filters.find(elem =>elem === filter.toLowerCase());
      //not present in options
      if (!task) task = "all"
@@ -172,6 +178,21 @@ const visible = (items, filter) => {
 
 // console.log(visible(items,"active"));
 
+const items = [
+  { id: "a1", text: "Buy milk", done: false },
+  { id: "a2", text: "Walk the dog", done: true },
+  { id: "a3", text: "Finish Quest Log", done: false },
+];
+const ids = (list) => list.map((q) => q.id);
+
+console.log(ids(visible(items, "all")));        // ["a1","a2","a3"]
+console.log(ids(visible(items, "active")));     // ["a1","a3"]
+console.log(ids(visible(items, "done")));       // ["a2"]
+console.log(ids(visible(items, "banana")));     // ["a1","a2","a3"]
+console.log(ids(visible(items, undefined)));    // ["a1","a2","a3"]
+console.log(visible([], "done"));               // []
+console.log(items.length);                      // 3  (the input was not changed)
+console.log(visible(items, "done")[0] === items[1]);   // true: the same quest object, not a copy
 
 // ----
 //remaining(items)	how many are not done
