@@ -158,13 +158,13 @@ const visible = (items, filter) => {
 
      // check filter
 
-     filter = filter??"none";
+     filter = filter ?? "none";
      console.log(filter)
 
-     let task = filters.find(elem =>elem === filter.toLowerCase());
+     let task = filters.find(elem => elem === filter.toLowerCase());
      //not present in options
      if (!task) task = "all"
-     
+
      if (task === "all") {
           return items.map(elem => elem)
      }
@@ -178,32 +178,99 @@ const visible = (items, filter) => {
 
 // console.log(visible(items,"active"));
 
-const items = [
-  { id: "a1", text: "Buy milk", done: false },
-  { id: "a2", text: "Walk the dog", done: true },
-  { id: "a3", text: "Finish Quest Log", done: false },
-];
-const ids = (list) => list.map((q) => q.id);
+// const items = [
+//   { id: "a1", text: "Buy milk", done: false },
+//   { id: "a2", text: "Walk the dog", done: true },
+//   { id: "a3", text: "Finish Quest Log", done: false },
+// ];
+// const ids = (list) => list.map((q) => q.id);
 
-console.log(ids(visible(items, "all")));        // ["a1","a2","a3"]
-console.log(ids(visible(items, "active")));     // ["a1","a3"]
-console.log(ids(visible(items, "done")));       // ["a2"]
-console.log(ids(visible(items, "banana")));     // ["a1","a2","a3"]
-console.log(ids(visible(items, undefined)));    // ["a1","a2","a3"]
-console.log(visible([], "done"));               // []
-console.log(items.length);                      // 3  (the input was not changed)
-console.log(visible(items, "done")[0] === items[1]);   // true: the same quest object, not a copy
+// console.log(ids(visible(items, "all")));        // ["a1","a2","a3"]
+// console.log(ids(visible(items, "active")));     // ["a1","a3"]
+// console.log(ids(visible(items, "done")));       // ["a2"]
+// console.log(ids(visible(items, "banana")));     // ["a1","a2","a3"]
+// console.log(ids(visible(items, undefined)));    // ["a1","a2","a3"]
+// console.log(visible([], "done"));               // []
+// console.log(items.length);                      // 3  (the input was not changed)
+// console.log(visible(items, "done")[0] === items[1]);   // true: the same quest object, not a copy
 
-// ----
+// // ----
 //remaining(items)	how many are not done
 
 const remaining = (items) => {
      //calling clearDone(items)
 
-      let statusArray = clearDone(items)
+     let statusArray = clearDone(items)
 
-      //return remaining
+     //return remaining
 
      return statusArray.length
 }
-console.log(remaining(items));
+// console.log(remaining(items));
+
+
+
+// ========================================= stage 2 ==================================================
+
+
+// Stages
+
+// 2a. State and cached elements. Create let items with your three seed quests and let filter = "all".
+//  Select the page elements once, at the top. render() shouldn't query the page for things that never change.
+
+
+const items = [
+     { id: "a1", text: "Buy milk", done: false },
+     { id: "a2", text: "Walk the dog", done: true },
+     { id: "a3", text: "Finish Quest Log", done: false },
+];
+
+let filter = "all";
+
+// selecting elements
+let filters = document.querySelector("#filters");
+let quests = document.querySelector("#quests");
+let left = document.querySelector("#left");
+
+
+
+
+// 2b. One row. Write buildRow(item). It returns an li that carries data-id,
+//  a real checkbox (checked from done), the text, and a delete button. 
+// Keep it separate from render(), so each function has one job. 
+// A reference on different data, a playlist:
+
+const buildRow = (item) => {
+     //creating li
+     let li = document.createElement("li");
+
+     li.dataset.id = item.id;
+
+     //creating checkbox 
+     let input = document.createElement("input");
+     input.type = "checkbox";
+
+     //setting state of checkbox
+
+     input.checked = item.done;
+
+     //populating text
+     const title = document.createElement("span");
+     title.textContent = item.text;
+
+     // creating delete buton
+
+     let del = document.createElement("button");
+
+     del.textContent = "Delete";
+
+     li.append(input, title, del);
+
+     return li
+}
+
+// 2c. The rows in render(). Call your visible(items, filter) 
+// to decide which quests to draw. 
+// Then build the rows and replace the list's contents.
+
+quests.replaceChildren(...items.map(elem => buildRow(elem)));
